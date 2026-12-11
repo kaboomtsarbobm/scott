@@ -1,0 +1,23 @@
+# Reverse-engineering notes — v10
+
+## Evidence directly observed in the supplied export
+
+- `index.html` loads `src/Runtime.js` and starts `resources/FNAF1HTML5.cch`.
+- `FNAF1HTML5.cc1` is a ZIP container containing `Application.ccj` (258,988 bytes).
+- The project data begins with the `PAMU` signature and includes a UTF-16LE string table.
+- Recovered names include AI values for Bonnie/Chica/Freddy/Foxy; activity/progress values; power/usage values; door readiness and attack flags; camera/view state; time/minute counters; and the named camera locations.
+- The binary contains `(0-2)easy (3-6)med (7-12)hard (12+)extreme`.
+- The binary contains `Thanks for playing the demo! Get the full version for the complete 5-day experience plus two unlockable modes of gameplay!` and labels for `6th night`, `7th Night`, and `custom night`.
+
+## Reconstruction decisions (not proven exact)
+
+- A 4.97-second AI opportunity is used as a reconstruction constant, not a proven extracted event timer.
+- AI roll checks use the recovered 0–20 scale. Default night values are estimates.
+- Camera observation blocking Freddy and Pirate Cove observation slowing Foxy reflect the known observable behavior of FNAF 1; the exact Clickteam event ordering was not decoded.
+- The 1.35-second light pulse is a Discord interaction adaptation for a control that is normally held.
+- Power drain remains a model based on the usage meter, not an extracted formula.
+- Discord still-image updates cannot reproduce the original real-time animation or sound engine.
+
+## Source scope
+
+The supplied export's own demo screen says it is a demo and describes a five-day experience plus two unlockable modes. The package therefore models Nights 1–5, 6th Night, and 7th Night/Custom Night rather than claiming to reconstruct unseen retail-only content.
